@@ -19,7 +19,11 @@ longhorn:
       kubernetes.io/ingress.class: traefik
       traefik.ingress.kubernetes.io/router.entrypoints: websecure
       traefik.ingress.kubernetes.io/router.tls: "true"
-    host: longhorn.192-168-86-10.sslip.io
+    # Main name under the homelab domain; sslip.io kept as an extra. Both served with Traefik's default certificate,
+    # the Let's Encrypt wildcard for *.home.dafydd-winfield.uk (homelab-gitops, cert-manager-config).
+    host: longhorn.home.dafydd-winfield.uk
+    extraHosts:
+      - longhorn.192-168-86-10.sslip.io
     # No tls block: Traefik serves HTTPS for this router (router.tls above) with its default certificate, like every
     # other UI. tls: true made the chart reference a Secret longhorn.local-tls that never existed, and Traefik logged
     # "secret kube-storage/longhorn.local-tls does not exist" on every reload.
